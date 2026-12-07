@@ -1,0 +1,1423 @@
+
+/* ===================================== */
+/* SECTION 1: GENERAL WEBSITE SETTINGS   */
+/* ===================================== */
+
+/* Include padding and borders in element sizes. */
+* {
+    box-sizing: border-box;
+}
+
+/* Set the background, font, and text color. */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f5;
+    color: #203344;
+}
+
+/* Control the overall width of the website. */
+main {
+    max-width: 1600px;
+    margin: auto;
+    padding: 25px;
+}
+
+
+/* ===================================== */
+/* SECTION 2: WEBSITE HEADER             */
+/* ===================================== */
+
+.header {
+
+    /* Place the title and reset button side by side. */
+    display: flex;
+
+    /* Put the reset button on the far right. */
+    justify-content: space-between;
+
+    /* Vertically align the elements. */
+    align-items: center;
+
+    /* Allow wrapping on small screens. */
+    flex-wrap: wrap;
+
+    /* Add space between elements. */
+    gap: 20px;
+
+    /* Set the header colors. */
+    background: #173247;
+    color: white;
+
+    /* Add space inside the header. */
+    padding: 25px;
+
+    /* Round the corners. */
+    border-radius: 12px;
+
+    /* Add space below the header. */
+    margin-bottom: 20px;
+}
+
+/* Style the main title. */
+h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+/* Style the course name above the title. */
+.subtitle {
+    color: #a9c5d8;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* Style the reset button. */
+#reset {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 12px 20px;
+}
+
+/* Change the reset button when hovering. */
+#reset:hover {
+    background: #28516e;
+}
+
+
+/* ===================================== */
+/* SECTION 3: GENERAL PANELS             */
+/* ===================================== */
+
+/* Style each white content panel. */
+.panel {
+    background: white;
+    padding: 22px;
+    border: 1px solid #d8e0e7;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    min-width: 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Style the section titles. */
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d8e0e7;
+}
+
+
+/* ===================================== */
+/* SECTION 4: HORIZONTAL SLIDERS         */
+/* ===================================== */
+
+.controls {
+
+    /* Use a grid to arrange the sliders. */
+    display: grid;
+
+    /* Create five equally sized columns. */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    /* Set the spacing between sliders. */
+    gap: 15px;
+}
+
+/* Style each individual slider container. */
+.control {
+    background: #f5f8fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e1e7ec;
+}
+
+/* Style the slider names. */
+.control label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Style the numerical slider values. */
+.control output {
+    display: block;
+    font-size: 23px;
+    font-weight: bold;
+    color: #2476a4;
+    margin-bottom: 12px;
+}
+
+/* Style the adjustable sliders. */
+input[type="range"] {
+    width: 100%;
+    accent-color: #2476a4;
+    cursor: pointer;
+}
+
+
+/* ===================================== */
+/* SECTION 5: DIAGRAM AND GRAPH          */
+/* ===================================== */
+
+.visualizations {
+
+    /* Display the diagram and graph side by side. */
+    display: grid;
+
+    /* Give the diagram 40% and the graph 60%. */
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 3fr);
+
+    /* Set spacing between them. */
+    gap: 20px;
+
+    /* Make both panels the same height. */
+    align-items: stretch;
+}
+
+/* Control the soil diagram size. */
+#diagram {
+    display: block;
+    width: 100%;
+    height: 340px;
+    margin: auto;
+}
+
+/* Control the stress graph size. */
+#graph {
+    display: block;
+    width: 100%;
+    height: 340px;
+    margin: auto;
+}
+
+/* Organize the diagram legend. */
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+}
+
+/* Set the moist soil legend color. */
+.moistLegend {
+    color: #a56c32;
+}
+
+/* Set the saturated soil legend color. */
+.satLegend {
+    color: #2476a4;
+}
+
+/* Set the calculation point legend color. */
+.pointLegend {
+    color: #ac3838;
+}
+
+/* Style additional information. */
+.note {
+    font-size: 13px;
+    color: #607080;
+    text-align: center;
+}
+
+
+/* ===================================== */
+/* SECTION 6: STRESS RESULTS             */
+/* ===================================== */
+
+.results {
+
+    /* Place the three results horizontally. */
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+/* Style each individual result. */
+.result {
+    background: #eef3f6;
+    border-left: 5px solid #52697b;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Style the pore pressure result. */
+.result:nth-child(2) {
+    background: #eaf4fb;
+    border-left-color: #2476a4;
+}
+
+/* Style the effective stress result. */
+.result:nth-child(3) {
+    background: #f7efe5;
+    border-left-color: #a56c32;
+}
+
+/* Make the numerical answers larger. */
+.result strong {
+    display: block;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+/* Match the results to the graph colors. */
+#total {
+    color: #34495e;
+}
+
+#pore {
+    color: #2476a4;
+}
+
+#effective {
+    color: #a56c32;
+}
+
+
+/* ===================================== */
+/* SECTION 7: CALCULATIONS               */
+/* ===================================== */
+
+/* Style the calculation container. */
+#work {
+    background: #f5f8fa;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+/* Style the individual equations. */
+#work p {
+    font-family: monospace;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Style the conceptual explanation. */
+#explanation {
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+
+/* ===================================== */
+/* SECTION 8: PRACTICE SCENARIOS         */
+/* ===================================== */
+
+.scenarios {
+
+    /* Place all three scenarios side by side. */
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+/* Style each scenario container. */
+.scenario {
+    border: 1px solid #d8e0e7;
+    border-radius: 8px;
+    padding: 18px;
+    background: #f5f8fa;
+}
+
+/* Style the scenario headings. */
+.scenario h3 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+/* Style the scenario descriptions. */
+.scenario p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Style all buttons. */
+button {
+    background: #2476a4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Change button color when hovering. */
+button:hover {
+    background: #18567b;
+}
+
+/* Style the hidden answer section. */
+details {
+    background: #eef3f6;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* Make the reveal answer heading clickable. */
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* ===================================== */
+/* SECTION 9: WEBSITE FOOTER             */
+/* ===================================== */
+
+footer {
+    text-align: center;
+    font-size: 13px;
+    color: #607080;
+    line-height: 1.6;
+    padding: 15px;
+}
+
+
+/* ===================================== */
+/* SECTION 10: SMALLER SCREEN SIZES      */
+/* ===================================== */
+
+/* Adjust the layout for tablets and small laptops. */
+@media (max-width: 1000px) {
+
+    /* Change from five slider columns to three. */
+    .controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Stack the soil diagram and graph. */
+    .visualizations {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Adjust the layout for mobile phones. */
+@media (max-width: 600px) {
+
+    main {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    /* Display two sliders per row. */
+    .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Stack the results and scenarios. */
+    .results,
+    .scenarios {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduce the diagram and graph heights. */
+    #diagram,
+    #graph {
+        height: 280px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+/* ===================================== */
+/* LIGHT PINK THEME                      */
+/* ===================================== */
+
+/* Change the overall website background. */
+body {
+    background: #fce8ef;
+    color: #64344e;
+}
+
+/* Change the header to pastel pink. */
+.header {
+    background: #f5c2d7;
+    color: #64344e;
+    border: 1px solid #e9acc6;
+}
+
+/* Change the course title color. */
+.subtitle {
+    color: #92506e;
+}
+
+/* Give each panel a soft pink-white background. */
+.panel {
+    background: #fff9fb;
+    border: 1px solid #efc9db;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(150, 70, 110, 0.08);
+}
+
+/* Change the section heading colors. */
+h2 {
+    color: #64344e;
+    border-bottom: 1px solid #efc9db;
+}
+
+/* Change the slider containers. */
+.control {
+    background: #fce8ef;
+    border: 1px solid #efc9db;
+    border-radius: 12px;
+}
+
+/* Change the slider labels. */
+.control label {
+    color: #89546e;
+}
+
+/* Change the displayed slider values. */
+.control output {
+    color: #ad4c7c;
+}
+
+/* Make all sliders pink. */
+input[type="range"] {
+    accent-color: #d36b9e;
+}
+
+/* Style the total stress result. */
+.result {
+    background: #f7e7ef;
+    border-left-color: #79516e;
+    border-radius: 12px;
+}
+
+/* Keep pore pressure light blue. */
+.result:nth-child(2) {
+    background: #edf6fc;
+    border-left-color: #4d94ba;
+}
+
+/* Give effective stress a pink background. */
+.result:nth-child(3) {
+    background: #fbd6e7;
+    border-left-color: #d36b9e;
+}
+
+/* Change the stress result text colors. */
+#total {
+    color: #79516e;
+}
+
+#pore {
+    color: #397c9c;
+}
+
+#effective {
+    color: #b64d84;
+}
+
+/* Change the calculations background. */
+#work {
+    background: #fce8ef;
+    border: 1px solid #efc9db;
+    border-radius: 12px;
+}
+
+/* Change the practice scenario panels. */
+.scenario {
+    background: #fce8ef;
+    border-color: #efc9db;
+    border-radius: 12px;
+}
+
+/* Make all buttons pink. */
+button {
+    background: #d36b9e;
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+/* Darken buttons when hovering over them. */
+button:hover {
+    background: #b64d84;
+}
+
+/* Style the reset button. */
+#reset {
+    background: #fff9fb;
+    color: #9c426e;
+    border: 1px solid #d36b9e;
+}
+
+/* Change the reset button when hovering. */
+#reset:hover {
+    background: #fbd6e7;
+}
+
+/* Change the hidden answers section. */
+details {
+    background: #fce8ef;
+    border: 1px solid #efc9db;
+}
+
+/* Change the footer and additional text. */
+footer,
+.note {
+    color: #89546e;
+}
+/* ===================================== */
+/* NATURAL EARTH THEME                   */
+/* ===================================== */
+
+/* Set the overall background and text color. */
+body {
+    background: #eee9df;
+    color: #4a5040;
+}
+
+/* Create a dark olive green header. */
+.header {
+    background: #4a5040;
+    color: #fff9ed;
+    border: 1px solid #626b4b;
+    border-radius: 12px;
+}
+
+/* Change the course subtitle color. */
+.subtitle {
+    color: #d6d9bd;
+}
+
+/* Give each panel a warm cream background. */
+.panel {
+    background: #faf7f0;
+    border: 1px solid #d9d1bf;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(80, 70, 50, 0.08);
+}
+
+/* Style the section headings. */
+h2 {
+    color: #4a5040;
+    border-bottom: 1px solid #ded5c2;
+}
+
+/* Style each individual slider container. */
+.control {
+    background: #f0ece2;
+    border: 1px solid #d9d1bf;
+    border-radius: 10px;
+}
+
+/* Change the slider label color. */
+.control label {
+    color: #625a4a;
+}
+
+/* Make the numerical slider values olive green. */
+.control output {
+    color: #626b4b;
+}
+
+/* Change all sliders to olive green. */
+input[type="range"] {
+    accent-color: #79815f;
+}
+
+
+/* ===================================== */
+/* STRESS RESULTS                        */
+/* ===================================== */
+
+/* Give total stress an olive green background. */
+.result {
+    background: #e4e8d8;
+    border-left-color: #626b4b;
+    border-radius: 10px;
+}
+
+/* Give pore pressure a muted blue background. */
+.result:nth-child(2) {
+    background: #e1eef0;
+    border-left-color: #357d91;
+}
+
+/* Give effective stress an earthy brown background. */
+.result:nth-child(3) {
+    background: #efdfce;
+    border-left-color: #ac7749;
+}
+
+/* Change the total stress text color. */
+#total {
+    color: #626b4b;
+}
+
+/* Change the pore pressure text color. */
+#pore {
+    color: #357d91;
+}
+
+/* Change the effective stress text color. */
+#effective {
+    color: #98633c;
+}
+
+
+/* ===================================== */
+/* SOIL DIAGRAM                          */
+/* ===================================== */
+
+/* Change the moist soil color. */
+#diagram rect[fill="#d6b78a"] {
+    fill: #c5a079;
+}
+
+/* Change the saturated soil color. */
+#waterFill {
+    fill: #83afb8;
+}
+
+/* Change the ground surface to olive green. */
+#diagram path[stroke="#203344"] {
+    stroke: #6e7950;
+}
+
+/* Make the water table line muted blue. */
+#waterLine {
+    stroke: #357d91;
+}
+
+/* Change the water table label color. */
+#waterText {
+    fill: #357d91;
+}
+
+/* Change Point A to a terracotta red. */
+#point {
+    fill: #ad4933;
+}
+
+/* Change the Point A dashed line. */
+#pointLine {
+    stroke: #ad4933;
+}
+
+/* Change the Point A label color. */
+#pointText {
+    fill: #ad4933;
+}
+
+/* Change the surcharge arrows to brown. */
+#arrows {
+    fill: #94613f;
+}
+
+/* Change the surcharge text color. */
+#loadText {
+    fill: #94613f;
+}
+
+/* Match the legend to the diagram colors. */
+.moistLegend {
+    color: #ac7749;
+}
+
+.satLegend {
+    color: #357d91;
+}
+
+.pointLegend {
+    color: #ad4933;
+}
+
+
+/* ===================================== */
+/* STRESS DISTRIBUTION GRAPH             */
+/* ===================================== */
+
+/* Change the graph gridlines to warm beige. */
+#graph path[stroke="#dce4ea"] {
+    stroke: #ded7c8;
+}
+
+/* Change the graph axes to earthy brown. */
+#graph path[stroke="#203344"] {
+    stroke: #625a4a;
+}
+
+/* Change the graph text color. */
+#graph text {
+    fill: #625a4a;
+}
+
+/* Change the total stress curve to olive green. */
+#graph polyline[stroke="#34495e"],
+#graph line[stroke="#34495e"] {
+    stroke: #626b4b;
+}
+
+/* Change the pore pressure curve to muted blue. */
+#graph polyline[stroke="#2476a4"],
+#graph line[stroke="#2476a4"] {
+    stroke: #357d91;
+}
+
+/* Change the effective stress curve to brown. */
+#graph polyline[stroke="#a56c32"],
+#graph line[stroke="#a56c32"] {
+    stroke: #ac7749;
+}
+
+/* Change the Point A indicator on the graph. */
+#graph path[stroke="#ac3838"] {
+    stroke: #ad4933;
+}
+
+
+/* ===================================== */
+/* STEP-BY-STEP CALCULATIONS             */
+/* ===================================== */
+
+/* Give the calculations a warm background. */
+#work {
+    background: #f0ece2;
+    border: 1px solid #d9d1bf;
+    border-radius: 10px;
+}
+
+/* Style the calculation headings. */
+#work h3 {
+    color: #626b4b;
+}
+
+/* Change the equation text color. */
+#work p {
+    color: #625a4a;
+}
+
+/* Style the conceptual explanation. */
+#explanation {
+    color: #625a4a;
+}
+
+
+/* ===================================== */
+/* PRACTICE SCENARIOS                    */
+/* ===================================== */
+
+/* Change the practice scenario containers. */
+.scenario {
+    background: #f0ece2;
+    border: 1px solid #d9d1bf;
+    border-radius: 10px;
+}
+
+/* Change the scenario headings. */
+.scenario h3 {
+    color: #626b4b;
+}
+
+/* Make the buttons olive green. */
+button {
+    background: #626b4b;
+    color: #fff9ed;
+    border-radius: 8px;
+}
+
+/* Darken the buttons when hovering. */
+button:hover {
+    background: #4a5040;
+}
+
+/* Style the reset button separately. */
+#reset {
+    background: #626b4b;
+    color: #fff9ed;
+    border: 1px solid #aeb59a;
+}
+
+/* Change the reset button when hovering. */
+#reset:hover {
+    background: #79815f;
+}
+
+/* Style the hidden answer section. */
+details {
+    background: #e4e8d8;
+    border: 1px solid #c9d0b9;
+}
+
+/* Change the footer and additional text. */
+footer,
+.note {
+    color: #756b58;
+}
+
+/* ===================================== */
+/* SOIL UNIT WEIGHT LABELS               */
+/* ===================================== */
+
+/* Style the moist soil name. */
+#moistSoilLabel {
+    fill: #513b29;
+    font-size: 11px;
+}
+
+/* Style the moist soil unit weight. */
+#moistGamma {
+    fill: #513b29;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Style the saturated soil name. */
+#satSoilLabel {
+    fill: #214e60;
+    font-size: 11px;
+}
+
+/* Style the saturated soil unit weight. */
+#satGamma {
+    fill: #214e60;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ===================================== */
+/* NAVIGATION TABS                       */
+/* ===================================== */
+
+/* Place both navigation buttons side by side. */
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Style the inactive tabs. */
+.tab {
+    flex: 1;
+    padding: 16px;
+    font-size: 16px;
+    background: #faf7f0;
+    color: #626b4b;
+    border: 1px solid #d9d1bf;
+    border-radius: 8px;
+}
+
+/* Highlight the currently selected tab. */
+.tab.active {
+    background: #626b4b;
+    color: #fff9ed;
+}
+
+/* Change the tab color when hovering. */
+.tab:hover {
+    background: #79815f;
+    color: #fff9ed;
+}
+
+/* Completely hide inactive pages. */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ===================================== */
+/* PRACTICE MODE LAYOUT                  */
+/* ===================================== */
+
+/* Place the diagram and answers side by side. */
+.practiceLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* Control the size of the practice diagram. */
+#practiceDiagram {
+    width: 100%;
+    height: 340px;
+    display: block;
+}
+
+/* Style the given soil properties. */
+#problemData {
+    background: #f0ece2;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+/* Style the answer section. */
+.answerBox {
+    background: #f0ece2;
+    border: 1px solid #d9d1bf;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Style the answer labels. */
+.answerBox label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+/* Place the answer field and units side by side. */
+.answerInput {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Style the numerical input fields. */
+.answerInput input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #b9b39f;
+    border-radius: 6px;
+    background: #faf7f0;
+    color: #4a5040;
+}
+
+/* Highlight an input when the student selects it. */
+.answerInput input:focus {
+    outline: 2px solid #79815f;
+}
+
+
+/* ===================================== */
+/* ANSWER FEEDBACK                       */
+/* ===================================== */
+
+/* Display correct answers in green. */
+.correct {
+    color: #52713c;
+    font-weight: bold;
+}
+
+/* Display incorrect answers in red. */
+.incorrect {
+    color: #ad4933;
+    font-weight: bold;
+}
+
+/* Style the student's score. */
+#practiceScore {
+    color: #626b4b;
+}
+
+/* Style the check answers button. */
+#checkAnswers {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Style the next problem button. */
+#nextProblem {
+    margin-top: 20px;
+}
+
+/* Style the worked solution. */
+#practiceSolution {
+    line-height: 1.8;
+    font-family: monospace;
+}
+
+/* Stack the practice sections on smaller screens. */
+@media (max-width: 800px) {
+
+    .practiceLayout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ===================================== */
+/* MOBILE DEVICE RESPONSIVENESS          */
+/* ===================================== */
+
+/* Prevent diagrams from exceeding their containers. */
+svg {
+    max-width: 100%;
+}
+
+/* Prevent long calculations from overflowing. */
+#work,
+#practiceSolution,
+#problemData {
+    overflow-wrap: anywhere;
+}
+
+
+/* ===================================== */
+/* TABLET LAYOUT                         */
+/* ===================================== */
+
+/* Apply these changes to smaller screens. */
+@media (max-width: 1000px) {
+
+    /* Reduce the space around the website. */
+    main {
+        padding: 18px;
+    }
+
+    /* Display three sliders per row. */
+    .controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Stack the soil diagram and stress graph. */
+    .visualizations {
+        grid-template-columns: 1fr;
+    }
+
+    /* Stack the practice diagram and answer fields. */
+    .practiceLayout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Display practice scenarios vertically. */
+    .scenarios {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===================================== */
+/* PHONE LAYOUT                          */
+/* ===================================== */
+
+/* Apply these changes to mobile phones. */
+@media (max-width: 600px) {
+
+    /* Reduce the outside margins. */
+    main {
+        padding: 10px;
+        width: 100%;
+    }
+
+    /* Reduce the header padding. */
+    .header {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Make the website title fit smaller screens. */
+    h1 {
+        font-size: 25px;
+        line-height: 1.2;
+    }
+
+    /* Adjust the course subtitle. */
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    /* Adjust the author's name. */
+    .author {
+        font-size: 14px;
+    }
+
+    /* Make the reset button easier to press. */
+    #reset {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Reduce panel padding. */
+    .panel {
+        padding: 14px;
+        margin-bottom: 14px;
+    }
+
+    /* Reduce section heading sizes. */
+    h2 {
+        font-size: 18px;
+    }
+
+
+    /* ================================= */
+    /* MOBILE SLIDERS                    */
+    /* ================================= */
+
+    /* Display two sliders per row. */
+    .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    /* Reduce the slider container padding. */
+    .control {
+        padding: 12px;
+        min-width: 0;
+    }
+
+    /* Adjust the slider label sizes. */
+    .control label {
+        font-size: 13px;
+    }
+
+    /* Adjust the numerical slider values. */
+    .control output {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Make sliders easier to use with fingers. */
+    input[type="range"] {
+        width: 100%;
+        height: 36px;
+        margin: 0;
+    }
+
+    /* Enlarge slider handles on Chrome and Safari. */
+    input[type="range"]::-webkit-slider-thumb {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Enlarge slider handles on Firefox. */
+    input[type="range"]::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Place the fifth slider across the entire row. */
+    .control:last-child {
+        grid-column: 1 / -1;
+    }
+
+
+    /* ================================= */
+    /* MOBILE DIAGRAMS                   */
+    /* ================================= */
+
+    /* Stack both visualizations vertically. */
+    .visualizations {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    /* Resize the soil diagram. */
+    #diagram {
+        width: 100%;
+        height: auto;
+        min-height: 260px;
+    }
+
+    /* Resize the stress graph. */
+    #graph {
+        width: 100%;
+        height: auto;
+        min-height: 180px;
+    }
+
+    /* Allow the diagram legend to wrap. */
+    .legend {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    /* Resize the graph explanation. */
+    .note {
+        font-size: 12px;
+    }
+
+
+    /* ================================= */
+    /* MOBILE STRESS RESULTS             */
+    /* ================================= */
+
+    /* Stack the three stress results vertically. */
+    .results {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* Reduce result card padding. */
+    .result {
+        padding: 15px;
+    }
+
+    /* Adjust the numerical results. */
+    .result strong {
+        font-size: 30px;
+        margin: 6px 0;
+    }
+
+
+    /* ================================= */
+    /* MOBILE CALCULATIONS               */
+    /* ================================= */
+
+    /* Reduce calculation container padding. */
+    #work {
+        padding: 12px;
+    }
+
+    /* Make the equations fit the screen. */
+    #work p,
+    #practiceSolution p {
+        font-size: 14px;
+        line-height: 1.8;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Adjust calculation headings. */
+    #work h3,
+    #practiceSolution h3 {
+        font-size: 16px;
+    }
+
+    /* Adjust the conceptual explanation. */
+    #explanation {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+
+    /* ================================= */
+    /* MOBILE NAVIGATION TABS            */
+    /* ================================= */
+
+    /* Keep both tabs next to each other. */
+    .tabs {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    /* Make both navigation buttons fit. */
+    .tab {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 8px;
+        font-size: 14px;
+        min-height: 48px;
+    }
+
+
+    /* ================================= */
+    /* MOBILE PRACTICE MODE              */
+    /* ================================= */
+
+    /* Put the diagram above the answers. */
+    .practiceLayout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Resize the practice diagram. */
+    #practiceDiagram {
+        width: 100%;
+        height: auto;
+        min-height: 260px;
+    }
+
+    /* Adjust the given soil information. */
+    #problemData {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* Reduce the answer container padding. */
+    .answerBox {
+        padding: 15px;
+        min-width: 0;
+    }
+
+    /* Make answer fields easier to use. */
+    .answerInput input {
+        font-size: 16px;
+        padding: 12px;
+        min-height: 44px;
+    }
+
+    /* Make the practice buttons full width. */
+    #checkAnswers,
+    #nextProblem {
+        width: 100%;
+        min-height: 48px;
+    }
+
+
+    /* ================================= */
+    /* MOBILE PRACTICE SCENARIOS         */
+    /* ================================= */
+
+    /* Stack the practice scenarios vertically. */
+    .scenarios {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Make scenario buttons full width. */
+    .scenario button {
+        width: 100%;
+    }
+
+    /* Increase button sizes for touchscreen use. */
+    button {
+        min-height: 44px;
+    }
+
+    /* Adjust the hidden solution container. */
+    details {
+        padding: 12px;
+    }
+
+    /* Reduce the footer text size. */
+    footer {
+        font-size: 11px;
+        padding: 12px;
+    }
+}
+
+
+/* ===================================== */
+/* EXTRA SMALL PHONES                    */
+/* ===================================== */
+
+@media (max-width: 350px) {
+
+    /* Display one slider per row. */
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduce the website title further. */
+    h1 {
+        font-size: 22px;
+    }
+
+    /* Reduce the tab text size. */
+    .tab {
+        font-size: 12px;
+    }
+
+    /* Reduce calculation text size. */
+    #work p,
+    #practiceSolution p {
+        font-size: 12px;
+    }
+}

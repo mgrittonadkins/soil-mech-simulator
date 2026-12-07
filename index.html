@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<!-- Navigation buttons for switching between modes. -->
+<nav class="tabs">
+
+    <!-- Open the simulator tab. -->
+    <button id="simulatorTab" class="tab active">
+        Simulator Mode
+    </button>
+
+    <!-- Open the practice tab. -->
+    <button id="practiceTab" class="tab">
+        Practice Mode
+    </button>
+
+</nav>
+
+<!-- Beginning of the simulator content. -->
+<div id="simulatorPage">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Set the character encoding. -->
+    <meta charset="UTF-8">
+
+    <!-- Allow the website to adjust to different screen sizes. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Set the browser tab title. -->
+    <title>Soil Mechanics Simulator</title>
+
+    <!-- Connect the CSS file. -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<main>
+
+    <!-- ================================= -->
+    <!-- SECTION 1: WEBSITE HEADER         -->
+    <!-- ================================= -->
+
+    <header class="header">
+
+        <div>
+            <p class="subtitle">CEEN 312 | Soil Mechanics | Kenzie Gritton-Adkins</p>
+
+            <h1>Effective Stress Simulator</h1>
+
+            <p>Explore how groundwater and loading affect soil stresses.</p>
+        </div>
+
+        <!-- Reset all five sliders. -->
+        <button id="reset">Reset Simulator</button>
+
+    </header>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 2: HORIZONTAL SLIDERS     -->
+    <!-- ================================= -->
+
+    <section class="panel">
+
+        <h2>1. Soil Conditions</h2>
+
+        <!-- Arrange all five sliders horizontally. -->
+        <div class="controls">
+
+            <!-- Water table depth slider. -->
+            <div class="control">
+
+                <label for="water">Water Table Depth</label>
+
+                <output id="waterValue"></output>
+
+                <input id="water"
+                       type="range"
+                       min="0"
+                       max="6"
+                       step="0.1"
+                       value="2">
+
+            </div>
+
+
+            <!-- Depth of Point A slider. -->
+            <div class="control">
+
+                <label for="depth">Depth of Point A</label>
+
+                <output id="depthValue"></output>
+
+                <input id="depth"
+                       type="range"
+                       min="0.1"
+                       max="6"
+                       step="0.1"
+                       value="5">
+
+            </div>
+
+
+            <!-- Moist unit weight slider. -->
+            <div class="control">
+
+                <label for="moist">Moist Unit Weight</label>
+
+                <output id="moistValue"></output>
+
+                <input id="moist"
+                       type="range"
+                       min="14"
+                       max="20"
+                       step="0.5"
+                       value="18">
+
+            </div>
+
+
+            <!-- Saturated unit weight slider. -->
+            <div class="control">
+
+                <label for="sat">Saturated Unit Weight</label>
+
+                <output id="satValue"></output>
+
+                <input id="sat"
+                       type="range"
+                       min="20"
+                       max="24"
+                       step="0.5"
+                       value="20">
+
+            </div>
+
+
+            <!-- Surface surcharge slider. -->
+            <div class="control">
+
+                <label for="load">Surface Surcharge</label>
+
+                <output id="loadValue"></output>
+
+                <input id="load"
+                       type="range"
+                       min="0"
+                       max="100"
+                       step="5"
+                       value="0">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 3: DIAGRAM AND GRAPH      -->
+    <!-- ================================= -->
+
+    <!-- Place both visualizations side by side. -->
+    <div class="visualizations">
+
+
+        <!-- LEFT SIDE: SOIL DIAGRAM -->
+
+        <section class="panel">
+
+            <h2>2. Soil Profile</h2>
+
+            <!-- Create the drawing area. -->
+            <svg id="diagram" viewBox="0 0 360 310">
+
+                <!-- Create a repeating soil grain texture. -->
+                <defs>
+
+                    <pattern id="grains"
+                             width="12"
+                             height="12"
+                             patternUnits="userSpaceOnUse">
+
+                        <circle cx="3" cy="4" r="1"
+                                fill="#806240" opacity=".5"/>
+
+                        <circle cx="9" cy="9" r="1"
+                                fill="#806240" opacity=".5"/>
+
+                    </pattern>
+
+                </defs>
+
+
+                <!-- Draw the moist soil region. -->
+                <rect x="50"
+                      y="42"
+                      width="155"
+                      height="240"
+                      fill="#d6b78a"/>
+
+
+                <!-- Draw the adjustable saturated soil region. -->
+                <rect id="waterFill"
+                      x="50"
+                      y="122"
+                      width="155"
+                      height="160"
+                      fill="#80bbd7"/>
+
+
+                <!-- Add the soil grain texture. -->
+                <rect x="50"
+                      y="42"
+                      width="155"
+                      height="240"
+                      fill="url(#grains)"/>
+
+
+                <!-- Draw the ground surface. -->
+                <path d="M45 42 H210"
+                      stroke="#203344"
+                      stroke-width="2"/>
+
+
+<!-- Display the moist soil label. -->
+<text id="moistSoilLabel"
+      x="128"
+      text-anchor="middle">
+    Moist Soil
+</text>
+
+<!-- Display the moist soil unit weight. -->
+<text id="moistGamma"
+      x="128"
+      text-anchor="middle">
+</text>
+
+<!-- Display the saturated soil label. -->
+<text id="satSoilLabel"
+      x="128"
+      text-anchor="middle">
+    Saturated Soil
+</text>
+
+<!-- Display the saturated soil unit weight. -->
+<text id="satGamma"
+      x="128"
+      text-anchor="middle">
+</text>
+
+                <!-- JavaScript creates the depth labels here. -->
+                <g id="ticks"></g>
+
+
+                <!-- JavaScript creates the loading arrows here. -->
+                <g id="arrows" fill="#8d4b28"></g>
+
+
+                <!-- Draw the adjustable water table line. -->
+                <line id="waterLine"
+                      x1="48"
+                      x2="220"
+                      stroke="#176b9d"
+                      stroke-width="2"
+                      stroke-dasharray="6 3"/>
+
+
+                <!-- Label the water table. -->
+                <text id="waterText"
+                      x="224"
+                      fill="#176b9d"
+                      font-size="12">
+                    Water table
+                </text>
+
+
+                <!-- Draw the red calculation point. -->
+                <circle id="point"
+                        cx="128"
+                        r="6"
+                        fill="#ac3838"
+                        stroke="white"
+                        stroke-width="2"/>
+
+
+                <!-- Draw a dashed line from Point A. -->
+                <line id="pointLine"
+                      x1="136"
+                      x2="220"
+                      stroke="#ac3838"
+                      stroke-dasharray="3 3"/>
+
+
+                <!-- Label Point A. -->
+                <text id="pointText"
+                      x="224"
+                      fill="#ac3838"
+                      font-size="12">
+                    Point A
+                </text>
+
+
+                <!-- Display the surface surcharge value. -->
+                <text id="loadText"
+                      x="128"
+                      y="13"
+                      text-anchor="middle"
+                      font-size="12"
+                      fill="#8d4b28"/>
+
+            </svg>
+
+            <!-- Explain the diagram colors. -->
+            <div class="legend">
+
+                <span class="moistLegend">■ Moist Soil</span>
+
+                <span class="satLegend">■ Saturated Soil</span>
+
+                <span class="pointLegend">● Point A</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE: STRESS GRAPH -->
+
+        <section class="panel">
+
+            <h2>3. Stress Distribution</h2>
+
+            <!-- JavaScript draws the graph inside this area. -->
+            <svg id="graph"
+                 viewBox="0 0 650 320">
+            </svg>
+
+            <p class="note">
+                Stress increases horizontally.
+                Depth increases downward.
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 4: CALCULATED RESULTS     -->
+    <!-- ================================= -->
+
+    <section class="panel">
+
+        <h2>4. Stress at Point A</h2>
+
+        <!-- Display all three results horizontally. -->
+        <div class="results">
+
+            <div class="result">
+
+                Total Stress (σ)
+
+                <strong id="total"></strong>
+
+                kPa
+
+            </div>
+
+            <div class="result">
+
+                Pore Water Pressure (u)
+
+                <strong id="pore"></strong>
+
+                kPa
+
+            </div>
+
+            <div class="result">
+
+                Effective Stress (σ′)
+
+                <strong id="effective"></strong>
+
+                kPa
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 5: SHOW CALCULATIONS      -->
+    <!-- ================================= -->
+
+    <section class="panel">
+
+        <h2>5. Step-by-Step Calculations</h2>
+
+        <!-- JavaScript inserts the equations here. -->
+        <div id="work"></div>
+
+        <!-- JavaScript inserts an explanation here. -->
+        <p id="explanation"></p>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 6: PRACTICE SCENARIOS     -->
+    <!-- ================================= -->
+
+    <section class="panel">
+
+        <h2>6. Practice Scenarios</h2>
+
+        <p>Predict what will happen before selecting a scenario.</p>
+
+        <div class="scenarios">
+
+            <div class="scenario">
+
+                <h3>Rising Groundwater</h3>
+
+                <p>
+                    Raise the water table to the ground surface.
+                    What happens to effective stress?
+                </p>
+
+                <button data-scenario="flood">
+                    Run Scenario
+                </button>
+
+            </div>
+
+
+            <div class="scenario">
+
+                <h3>Lower Groundwater</h3>
+
+                <p>
+                    Lower the water table to 6 meters.
+                    What happens to pore water pressure?
+                </p>
+
+                <button data-scenario="dry">
+                    Run Scenario
+                </button>
+
+            </div>
+
+
+            <div class="scenario">
+
+                <h3>Construction Load</h3>
+
+                <p>
+                    Apply a 50 kPa surcharge.
+                    Which stresses change?
+                </p>
+
+                <button data-scenario="build">
+                    Run Scenario
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Allow students to reveal the answers. -->
+        <details>
+
+            <summary>Reveal Answers</summary>
+
+            <p>
+                Rising groundwater:
+                σ = 100 kPa,
+                u = 49.05 kPa,
+                σ′ = 50.95 kPa.
+            </p>
+
+            <p>
+                Lower groundwater:
+                σ = 90 kPa,
+                u = 0 kPa,
+                σ′ = 90 kPa.
+            </p>
+
+            <p>
+                Construction load:
+                σ = 146 kPa,
+                u = 29.43 kPa,
+                σ′ = 116.57 kPa.
+            </p>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 7: FOOTER                 -->
+    <!-- ================================= -->
+
+    <footer>
+
+        <p>
+            CEEN 312 | Soil Mechanics Final Project
+        </p>
+
+        <p>
+            Model assumptions: homogeneous soil,
+            hydrostatic groundwater, no seepage,
+            negligible capillary suction,
+            and drained equilibrium after surcharge application.
+        </p>
+
+        <p>Unit weight of water = 9.81 kN/m³</p>
+<!-- End of the simulator content. -->
+</div>
+
+<!-- ================================= -->
+<!-- PRACTICE MODE                     -->
+<!-- ================================= -->
+
+<!-- Hide practice mode when the website first opens. -->
+<div id="practicePage" hidden>
+
+    <section class="panel">
+
+        <h2>Practice Problems</h2>
+
+        <p>
+            Use the given soil conditions to calculate
+            the stresses at Point A. Round your answers
+            to two decimal places.
+        </p>
+
+        <!-- Display the problem number. -->
+        <h3 id="problemNumber"></h3>
+
+        <div class="practiceLayout">
+
+            <!-- LEFT SIDE: PROBLEM DIAGRAM -->
+
+            <div>
+
+                <h3>Soil Profile</h3>
+
+                <!-- JavaScript draws the practice diagram. -->
+                <svg id="practiceDiagram"
+                     viewBox="0 0 360 320">
+                </svg>
+
+                <!-- Display the given soil properties. -->
+                <div id="problemData"></div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE: STUDENT ANSWERS -->
+
+            <div class="answerBox">
+
+                <h3>Enter Your Answers</h3>
+
+                <!-- Total stress answer. -->
+                <label for="answerTotal">
+                    Total Stress (σ)
+                </label>
+
+                <div class="answerInput">
+
+                    <input type="number"
+                           id="answerTotal"
+                           step="0.01"
+                           placeholder="Enter answer">
+
+                    <span>kPa</span>
+
+                </div>
+
+                <p id="feedbackTotal"></p>
+
+
+                <!-- Pore water pressure answer. -->
+                <label for="answerPore">
+                    Pore Water Pressure (u)
+                </label>
+
+                <div class="answerInput">
+
+                    <input type="number"
+                           id="answerPore"
+                           step="0.01"
+                           placeholder="Enter answer">
+
+                    <span>kPa</span>
+
+                </div>
+
+                <p id="feedbackPore"></p>
+
+
+                <!-- Effective stress answer. -->
+                <label for="answerEffective">
+                    Effective Stress (σ′)
+                </label>
+
+                <div class="answerInput">
+
+                    <input type="number"
+                           id="answerEffective"
+                           step="0.01"
+                           placeholder="Enter answer">
+
+                    <span>kPa</span>
+
+                </div>
+
+                <p id="feedbackEffective"></p>
+
+
+                <!-- Check the student's answers. -->
+                <button id="checkAnswers">
+                    Check Answers
+                </button>
+
+                <!-- Display the student's score. -->
+                <h3 id="practiceScore"></h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- Display the solution only when requested. -->
+        <details id="solutionDetails">
+
+            <summary>Reveal Step-by-Step Solution</summary>
+
+            <div id="practiceSolution"></div>
+
+        </details>
+
+
+        <!-- Load a different practice problem. -->
+        <button id="nextProblem">
+            Next Problem
+        </button>
+
+    </section>
+
+</div>
+
+    </footer>
+
+</main>
+
+<!-- Connect the existing JavaScript file. -->
+<script src="script.js"></script>
+
+</body>
+
+</html>
